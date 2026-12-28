@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Công tác chủ nhiệm 10A3</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-maskable-512.png"><meta name="theme-color" content="#8e2448">
+<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:linear-gradient(#a62d54,#5e1230);color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:20px}img{width:140px}h1{color:#ffe08a;font-size:1.5rem;margin:0}a,button{display:block;width:min(100%,300px);box-sizing:border-box;padding:15px;border:0;border-radius:30px;font:700 1.05rem system-ui,sans-serif;text-decoration:none}button{background:#ffe08a;color:#5a1030}a{background:#fff;color:#5a1030}p{margin:0;max-width:320px;line-height:1.5}[hidden]{display:none}</style></head><body>
+<img src="icon-512.png" alt=""><h1>CÔNG TÁC CHỦ NHIỆM 10A3</h1>
+<button id="cai" hidden>Cài đặt ứng dụng</button><a href="https://script.google.com/macros/s/AKfycbz6gN6VBLySntTWGOJz_8aeZar8mYUCShN9sehZT_1ywYoPDoYB6ykdjsDPieTeQg3G/exec">Mở ứng dụng</a>
+<p id="hd">Android (Chrome): bấm ⋮ rồi chọn Cài đặt ứng dụng.<br>iPhone (Safari): bấm Chia sẻ rồi chọn Thêm vào MH chính.</p>
+<script>
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)location.replace('https://script.google.com/macros/s/AKfycbz6gN6VBLySntTWGOJz_8aeZar8mYUCShN9sehZT_1ywYoPDoYB6ykdjsDPieTeQg3G/exec');
+var p,b=document.getElementById('cai');
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();p=e;b.hidden=false});
+b.onclick=function(){p.prompt()};
+addEventListener('appinstalled',function(){b.hidden=true});
+</script></body></html>
