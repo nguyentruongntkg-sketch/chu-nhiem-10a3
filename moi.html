@@ -1236,7 +1236,7 @@ function veThiDua(a){var k=$('tdt'),ob=$('tdhome');if(ob)ob.remove();if(!k)retur
   bg.append(el('p','👆 Bấm vào một tuần để xem tăng, giảm ở mục nào và cách làm tốt hơn.','tdgy'),t,el('small','Theo bảng công bố tại sinh hoạt dưới cờ sáng thứ Hai. Dấu – : chưa có số liệu.'));k.append(bg);
   var hm=$('home');if(hm){var bn=el('button',undefined,'tdbn');bn.type='button';bn.id='tdhome';var tx=el('span');tx.append(el('b','Thi đua toàn trường tuần '+moi[0]+': hạng '+moi[1]+'/12 lớp'+(moi[2]!=null?' · '+moi[2]+' điểm':'')),el('small','Xem mục tiêu tuần tới và 4 việc cả lớp cùng làm ›'));bn.append(el('i',cup),tx);
     bn.onclick=function(){var nut=document.querySelector('#menu button[data-t="nam"]');if(nut){nut.click();window.scrollTo(0,0)}};hm.prepend(bn)}}
-function tenCB_(vai){var m=vai.match(/^Tổ trưởng (\d)/),h=(CB||[]).filter(function(x){return m?/Tổ trưởng/.test(x.cv)&&x.to==='Tổ '+m[1]:x.cv.indexOf(vai)>=0})[0];return h?h.ten:''}
+function tenCB_(vai){var m=vai.match(/^Tổ trưởng (\d)/),h=(CB||[]).filter(function(x){return m?/Tổ trưởng/.test(x.cv)&&x.to==='Tổ '+m[1]:x.cv.toLowerCase().indexOf(vai.toLowerCase())>=0})[0];return h?h.ten:''}
 function veTenCB_(){document.querySelectorAll('button.nguoi').forEach(function(b){var s=b.querySelector('small'),t=b.querySelector('b');if(s&&t){var n=tenCB_(s.textContent);if(n)t.textContent=n}})}
 function veCK(d){window.BDD_=d.bdd||[];veLop(d.lop,d.dsLop);veTBT();veThi();veThiDua(d.thiDua);veTin(d.thongBao);veNV(d.nhiemVu);CB=d.canBo||[];DSL=d.ds||[];veTenCB_();veVD(d.vinhDanh);veGuong(d.guong||[])}
 function congKhai(){var dau=!LOPID,cu=phien?null:doc_('ck2_'+LOPID);try{localStorage.removeItem('ck_'+LOPID);localStorage.removeItem('thu_'+LOPID);localStorage.removeItem('ck_')}catch(e){}if(cu){try{veCK(cu);nhoThu()}catch(e){}}
@@ -2575,8 +2575,8 @@ window.dungDoiNgu=function(noi,sau){
   });
   k.append(tao('p','loi','Ghi nhận trung thực – nêu việc, không nhận xét con người. Báo việc tốt của bạn cũng là một việc tốt.'));
   noi.insertBefore(k,sau?sau.nextSibling:noi.firstChild);noi.insertBefore(camNang(),k);
-  setTimeout(function(){nut.forEach(function(x){x[1].textContent=ten(x[0]);});},2500);
-  k.addEventListener('pointerdown',function(){nut.forEach(function(x){x[1].textContent=ten(x[0]);});},{once:true});
+  setTimeout(function(){nut.forEach(function(x){var q=ten(x[0]);if(q)x[1].textContent=q;});},2500);
+  k.addEventListener('pointerdown',function(){nut.forEach(function(x){var q=ten(x[0]);if(q)x[1].textContent=q;});},{once:true});
 };
 })();</script>
 <script>(function(){var a=document.querySelector('#home a.bchn');if(a)dungDoiNgu(a.parentNode,a);})();</script><style>
