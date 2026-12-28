@@ -2473,7 +2473,7 @@ var VT=[['Tổ trưởng 1','1','',TO],['Tổ trưởng 2','2','',TO],['Tổ tr�
 ['Lớp phó Học tập','📖','',['Xếp loại tiết học, lịch kiểm tra, bạn tích cực xây dựng bài.','Việc học tập chung.','Điểm số của từng học sinh.']],
 ['Bí thư','⭐','',['Thi đua học tập, sinh hoạt nội trú, phong trào Đoàn.','Phong trào chung.','Điểm số, nền nếp của từng học sinh.']]];
 function tao(t,c,chu){var x=document.createElement(t);if(c)x.className=c;if(chu!=null)x.textContent=chu;return x;}
-function ten(v){var n=v[2];[].forEach.call(document.querySelectorAll('#home button'),function(b){if(b.closest('.dn7'))return;var t=(b.getAttribute('aria-label')||b.textContent||'').replace(/\s+/g,' ').trim(),i=t.indexOf(v[0]);if(i>=0&&i<4&&t.length<60){var r=t.slice(i+v[0].length).trim();if(r)n=r;}});return n;}
+function ten(v){var n=v[2]||tenCB_(v[0]);[].forEach.call(document.querySelectorAll('#home button'),function(b){if(b.closest('.dn7'))return;var t=(b.getAttribute('aria-label')||b.textContent||'').replace(/\s+/g,' ').trim(),i=t.indexOf(v[0]);if(i>=0&&i<4&&t.length<60){var r=t.slice(i+v[0].length).trim();if(r)n=r;}});return n;}
 function camNang(){
   var k=tao('div','cn8'),nd=tao('div','nd');nd.hidden=true;nd.setAttribute('aria-live','polite');
   k.append(tao('h3','','Cẩm nang gửi báo cáo hằng ngày'),tao('p','','Trung thực – đầy đủ – đúng mục – đúng giờ. Chạm từng ô để xem trước khi gửi.'));
