@@ -2616,7 +2616,34 @@ if(f){var c=tao('div',{id:'chanmoi'}),hang=tao('div',{'class':'nutc'}),len=tao('
   hang.append(len,cai,gt);c.append(hang,o,tao('small',{},'© 2026 Nguyễn Minh Trường – GVCN lớp 10A3, Trường PTDTNT THCS & THPT An Giang 1.'));f.after(c)}
 })();</script>
 <style>
-/* Thầy chốt 29/12/2026: phần đầu đứng yên, nội dung cuộn bên dưới */
-@media (min-height:600px){header{position:sticky!important;top:0;z-index:98!important}html{scroll-padding-top:270px}}
+/* Thầy chốt 29/12/2026: thanh đầu trang đứng yên, cùng kiểu với trang Toán */
+#dauco{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:10px;padding:8px 12px;background:linear-gradient(180deg,#a82a58,#751a3c);border-bottom:3px solid #d4a72c;box-shadow:0 6px 14px rgba(90,20,45,.3)}
+#dauco img{flex:none;width:44px;height:44px;border-radius:12px}
+#dauco div{flex:1;min-width:0;color:#fff;line-height:1.3}
+#dauco b,#dauco small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dauco b{font-size:clamp(.9rem,4.1vw,1.15rem);font-weight:800;color:#ffe08a}
+#dauco small{color:#fff;font-size:clamp(.66rem,3vw,.85rem);font-weight:700}
+#dauco time{flex:none;padding:8px 10px;border-radius:14px;background:#fff8e8;box-shadow:0 3px 0 #c9992c;color:#751a3c;font-weight:800;font-size:clamp(.95rem,4.3vw,1.2rem);font-variant-numeric:tabular-nums}
+html{scroll-padding-top:76px}
+@media(max-width:759px){body.trong #dauco{display:none}}
+@media(min-width:760px){main>.sbar{top:76px}}
+@media print{#dauco{display:none}}
 </style>
+<script>
+(function(){
+  var th=document.createElement('div');th.id='dauco';
+  th.innerHTML='<img src="icon-192.png" alt=""><div><b></b><small></small></div><time></time>';
+  document.body.prepend(th);
+  var ten=th.querySelector('b'),phu=th.querySelector('small'),gio=th.querySelector('time');
+  function dat(e,t){if(e.textContent!==t)e.textContent=t}
+  function ve(){
+    var d=new Date(),vn={timeZone:'Asia/Ho_Chi_Minh'},l=document.getElementById('lopTen'),g=document.getElementById('hChu');
+    var lop=l&&l.selectedOptions[0]?l.selectedOptions[0].textContent.trim():'';
+    dat(ten,'Công tác chủ nhiệm '+lop);
+    dat(phu,'GVCN '+(g?g.textContent.trim():'')+' · '+d.toLocaleDateString('en-GB',vn));
+    dat(gio,d.toLocaleTimeString('en-GB',{timeZone:vn.timeZone,hour:'2-digit',minute:'2-digit'}));
+  }
+  ve();setInterval(ve,1000);
+})();
+</script>
 </body></html>
